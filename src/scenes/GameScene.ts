@@ -73,8 +73,18 @@ export class GameScene extends Phaser.Scene {
     this.p2.onShoot = spawnProjectile;
 
     // 投射物 ↔ 敌对机甲碰撞
-    this.physics.add.overlap(this.projectiles, this.p1, (obj, _me) => this.onProjectileHit(obj as unknown as Projectile, this.p1));
-    this.physics.add.overlap(this.projectiles, this.p2, (obj, _me) => this.onProjectileHit(obj as unknown as Projectile, this.p2));
+    this.physics.add.overlap(this.projectiles, this.p1, (_obj, _me) => {
+      const proj = _obj as Projectile;
+      if (proj && proj.active && (proj as any).destroyProjectile) {
+        this.onProjectileHit(proj, this.p1);
+      }
+    });
+    this.physics.add.overlap(this.projectiles, this.p2, (_obj, _me) => {
+      const proj = _obj as Projectile;
+      if (proj && proj.active && (proj as any).destroyProjectile) {
+        this.onProjectileHit(proj, this.p2);
+      }
+    });
 
     // ---- 输入 / AI ----
     this.inputMgr = new InputManager(this);
@@ -131,7 +141,7 @@ export class GameScene extends Phaser.Scene {
     // 投射物更新
     this.projectiles.children.iterate(c => {
       const p = c as Projectile;
-      if (p) p.updateState();
+      if (p && p.active && (p as any).updateState) p.updateState();
       return true;
     });
 
@@ -167,7 +177,7 @@ export class GameScene extends Phaser.Scene {
 
     const fromDir = (proj.x < target.x ? 1 : -1) as 1 | -1;
     const res = target.hitByProjectile(proj.damage, fromDir);
-    proj.kill();
+    proj.destroyProjectile();
 
     this.onHitFx(target, fromDir, false, res);
     if (res.ko) this.endRound(target.pid);

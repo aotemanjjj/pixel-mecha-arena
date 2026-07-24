@@ -38,13 +38,22 @@ export class Projectile extends Phaser.Physics.Arcade.Sprite {
   updateState(): void {
     if (!this.alive2) return;
     // 飞出屏幕销毁
-    if (this.x < -40 || this.x > 1920) this.kill();
+    if (this.x < -40 || this.x > 1920) this.destroyProjectile();
   }
 
-  kill(): void {
+  destroyProjectile(): void {
     if (!this.alive2) return;
     this.alive2 = false;
-    this.scene.events.emit('projectile-impact', this.x, this.y, this.owner);
-    this.destroy();
+    const x = this.x, y = this.y;
+    // 先停用，避免被再次触发碰撞
+    this.setActive(false);
+    this.setVisible(false);
+    if (this.body) {
+      (this.body as Phaser.Physics.Arcade.Body).enable = false;
+    }
+    // 发射命中事件
+    this.scene.events.emit('projectile-impact', x, y, this.owner);
+    // 延迟到下一帧销毁，避免在物理回调中直接销毁导致引擎错误
+    this.scene.time.delayedCall(0, () => this.destroy());
   }
 }
