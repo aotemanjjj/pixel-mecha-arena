@@ -1,0 +1,22 @@
+{
+  "name": "pixel-mecha-arena",
+  "version": "1.0.0",
+  "description": "像素风机甲对战 Demo (Phaser + Vite + TS)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^1.6.1",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.10",
+    "vitest": "^1.6.1"
+  }
+}

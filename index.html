@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>像素机甲对战 · Pixel Mecha Arena</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body {
+        margin: 0; padding: 0; height: 100%;
+        background: #05070d;
+        overflow: hidden;
+        font-family: "Courier New", monospace;
+      }
+      body {
+        display: flex; align-items: center; justify-content: center;
+      }
+      #game {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        box-shadow: 0 0 60px rgba(59,130,246,0.25), 0 0 60px rgba(239,68,68,0.18);
+        border: 2px solid #1f2937;
+      }
+      .hint {
+        position: fixed; bottom: 6px; left: 0; right: 0;
+        text-align: center; color: #374151; font-size: 11px;
+        letter-spacing: 1px; user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div class="hint">PIXEL MECHA ARENA · Phaser 3</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
